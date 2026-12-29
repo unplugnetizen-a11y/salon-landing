@@ -1,0 +1,15 @@
+{
+  "name": "salon-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landingpage für salon·bot (studiolution WhatsApp-Buchung) – gehostet via GitHub + Tailscale Funnel",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

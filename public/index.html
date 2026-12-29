@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0d2b1e" />
+  <title>salon·bot — Termine über WhatsApp, direkt in studiolution</title>
+  <meta name="description" content="salon·bot bringt Terminbuchung in WhatsApp – direkt verbunden mit studiolution. Freie Zeiten, Dauer-Regeln, Warteliste und Bestätigung im Chat. 29 €/Monat, monatlich kündbar." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="salon·bot Startseite">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M7 20.5h10.5a4.5 4.5 0 0 0 0-9H16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 5.5 8.5 10l4.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20.5" cy="20.5" r="2" fill="currentColor"/></svg>
+        </span>
+        <span>salon·bot</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Hauptnavigation">
+        <a href="#ablauf">Ablauf</a>
+        <a href="#funktionen">Funktionen</a>
+        <a href="#preis">Preis</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-dark btn-sm nav-cta" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Mit WhatsApp verbinden <span aria-hidden="true">→</span></a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation" hidden>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#preis">Preis</a>
+      <a href="#faq">Häufige Fragen</a>
+      <a href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Probe-Buchung ansehen</a>
+      <a class="btn btn-dark" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Mit WhatsApp verbinden →</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span>WhatsApp-Buchung für studiolution-Salons</span></p>
+          <h1>Buchen im Chat.<br /><em>Gebucht</em> in studiolution.</h1>
+          <p class="lead">
+            Deine Kund:innen schreiben einfach auf WhatsApp. salon·bot findet freie Zeiten in deinem
+            studiolution-Kalender, berücksichtigt Leistungen und Haarregeln und trägt den Termin direkt ein.
+            Ohne App. Ohne Portal. Ohne zweiten Kalender.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-mint btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Mit WhatsApp verbinden <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Probe-Buchung testen</a>
+          </div>
+          <p class="hero-meta">29&nbsp;€/Monat zzgl. MwSt. · monatlich kündbar · keine Buchungsprovision</p>
+          <ul class="hero-checks" aria-label="Wichtigste Vorteile">
+            <li><span aria-hidden="true">✓</span> Live-Verfügbarkeit aus studiolution</li>
+            <li><span aria-hidden="true">✓</span> Offizielle WhatsApp Cloud API</li>
+            <li><span aria-hidden="true">✓</span> Kündbar ohne Mindestlaufzeit</li>
+          </ul>
+        </div>
+
+        <!-- Interaktive WhatsApp-Demo -->
+        <div class="phone-wrap">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone" role="group" aria-label="Interaktive Demo des WhatsApp-Buchungsdialogs">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="chat-header">
+              <div class="chat-avatar" aria-hidden="true">SB</div>
+              <div class="chat-head-text">
+                <strong>Salon Beispiel</strong>
+                <span><i class="online-dot" aria-hidden="true"></i>online · antwortet sofort</span>
+              </div>
+              <span class="demo-pill">Demo</span>
+            </div>
+
+            <div class="chat-window" id="chat-window" aria-live="polite" aria-atomic="false"></div>
+
+            <div class="chat-inputbar">
+              <div class="chat-chips" id="chat-chips" role="group" aria-label="Antwortmöglichkeiten"></div>
+              <div class="chat-input-fake">
+                <span>Nachricht schreiben …</span>
+                <span class="chat-send-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 14-7-5 14-2.5-5.5L5 12Z"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <p class="phone-caption">
+            Interaktive Beispiel-Demo – es wird kein echter Termin gebucht.
+            <a href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Zur echten Flow-Vorschau →</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="proof-strip" aria-label="Grundlagen von salon-bot">
+          <div class="proof-item"><span class="proof-k">System</span><strong>studiolution bleibt führend</strong></div>
+          <div class="proof-item"><span class="proof-k">Kanal</span><strong>WhatsApp Business API</strong></div>
+          <div class="proof-item"><span class="proof-k">Modell</span><strong>0&nbsp;€ Vermittlungsprovision</strong></div>
+          <div class="proof-item"><span class="proof-k">Sicherheit</span><strong>AES-256-GCM verschlüsselt</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABLAUF -->
+    <section class="section" id="ablauf">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">In drei Schritten</p>
+            <h2>Vom Salon-Alltag<br />zur laufenden Buchung.</h2>
+          </div>
+          <p class="section-intro">
+            Die geführte Einrichtung dauert rund 10 Minuten. Danach läuft alles über dein bestehendes studiolution-Konto –
+            Meta kann Business-Angaben und Vorlagen zusätzlich prüfen.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top"><span class="step-num">01</span><span class="tag tag-green">WhatsApp</span></div>
+            <h3>Mit WhatsApp verbinden</h3>
+            <p>Du verbindest deinen WhatsApp-Business-Account über Metas offiziellen Dialog. Eine eigene Nummer für den Bot ist empfohlen – deine bisherige App bleibt nutzbar.</p>
+            <span class="step-foot">Offizielle Embedded-Signup-Verbindung</span>
+          </li>
+          <li class="step-card">
+            <div class="step-top"><span class="step-num">02</span><span class="tag tag-warm">studiolution</span></div>
+            <h3>studiolution koppeln</h3>
+            <p>Leistungen, Preise, Mitarbeiter:innen, Arbeitszeiten und bestehende Termine kommen direkt aus studiolution. Zugangsdaten werden verschlüsselt gespeichert.</p>
+            <span class="step-foot">Katalog-Sync · kein zweiter Kalender</span>
+          </li>
+          <li class="step-card">
+            <div class="step-top"><span class="step-num">03</span><span class="tag tag-dark">Live</span></div>
+            <h3>Termine reinholen</h3>
+            <p>Kund:innen buchen, verschieben oder sagen ab – rund um die Uhr im Chat. Jede Buchung wird vor dem Eintragen gegen den Kalender geprüft.</p>
+            <span class="step-foot">Bestätigung direkt in WhatsApp</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FUNKTIONEN -->
+    <section class="section section-tint" id="funktionen">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Was salon·bot kann</p>
+            <h2>Alles im Chat.<br />Nichts doppelt.</h2>
+          </div>
+          <p class="section-intro">
+            salon·bot ist kein neues Kassensystem und kein Kundenportal. Es ist die Brücke zwischen dem Kanal, den deine Kund:innen nutzen, und dem Kalender, mit dem dein Team arbeitet.
+          </p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-wide bento-slots">
+            <div class="bento-copy">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9.5 15 1.8 1.8 3.5-3.6"/></svg>
+              </span>
+              <h3>Freie Zeiten in Echtzeit</h3>
+              <p>Arbeitszeiten, Pausen, Abwesenheiten und schon vergebene Termine werden berücksichtigt, bevor eine Uhrzeit angeboten wird. Ist ein Slot kurz vor dem Buchen vergeben, schlägt salon·bot Alternativen vor.</p>
+            </div>
+            <div class="slot-visual" aria-hidden="true">
+              <div class="slot-day">Dienstag · 14. Jan</div>
+              <div class="slot-row">
+                <span class="slot busy">09:00</span>
+                <span class="slot busy">10:15</span>
+                <span class="slot free">11:30</span>
+              </div>
+              <div class="slot-row">
+                <span class="slot free active">14:00</span>
+                <span class="slot busy">15:30</span>
+                <span class="slot free">17:00</span>
+              </div>
+              <div class="slot-note">✓ 14:00 Uhr in studiolution frei</div>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.2 7.6 20 19M8.2 16.4 20 5"/></svg>
+            </span>
+            <h3>Dauer-Regeln für echte Haare</h3>
+            <p>Haarlänge, Struktur oder Haardichte verändern die Behandlungsdauer. Regeln legst du bequem per WhatsApp-Flow fest – ganz ohne Extra-Tool.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5v5h-5"/></svg>
+            </span>
+            <h3>Verschieben &amp; absagen</h3>
+            <p>Kund:innen finden ihren Termin im Chat und verschieben oder stornieren ihn selbst. Kein Telefonat im Salontreiben nötig.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+            </span>
+            <h3>Warteliste &amp; Erinnerungen</h3>
+            <p>Kein passender Termin frei? Kund:innen landen auf der Warteliste und werden benachrichtigt, wenn sich etwas öffnet. Dazu Termin-Erinnerungen direkt in WhatsApp.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.5c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V6l7-2.5Z"/><path d="m9 11.8 2.2 2.2 4.3-4.3"/></svg>
+            </span>
+            <h3>Deine Kund:innen bleiben deine</h3>
+            <p>Kein Marktplatz, keine fremde Vermittlung, keine Kommission. Nachrichten laufen über deinen Meta-Account, Zugangsdaten sind verschlüsselt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREIS -->
+    <section class="section" id="preis">
+      <div class="container">
+        <div class="price-card">
+          <div class="price-left">
+            <p class="kicker kicker-light">Ein klarer Preis pro Salon</p>
+            <h2>Planbar jeden Monat.</h2>
+            <div class="price-figure"><span class="price-amount">29&nbsp;€</span><span class="price-unit">/ Monat zzgl. MwSt.</span></div>
+            <p class="price-sub">Monatlich kündbar, ohne Mindestlaufzeit. Kosten für WhatsApp-Nachrichten laufen über deinen Meta-Account und können hinzukommen.</p>
+            <div class="price-cta">
+              <a class="btn btn-mint btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Jetzt verbinden <span aria-hidden="true">→</span></a>
+              <a class="btn btn-outline-light btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Erst Demo ansehen</a>
+            </div>
+          </div>
+          <div class="price-right">
+            <p class="price-incl-title">Im Preis enthalten:</p>
+            <ul class="price-list">
+              <li><span aria-hidden="true">✓</span> Termin buchen, verschieben &amp; absagen im Chat</li>
+              <li><span aria-hidden="true">✓</span> Live-Verfügbarkeit, Leistungen &amp; Team aus studiolution</li>
+              <li><span aria-hidden="true">✓</span> Individuelle Dauer-Regeln nach Haarmerkmalen</li>
+              <li><span aria-hidden="true">✓</span> Warteliste &amp; Termin-Erinnerungen</li>
+              <li><span aria-hidden="true">✓</span> Keine Provision pro Buchung</li>
+              <li><span aria-hidden="true">✓</span> Keine zusätzliche App für dein Team</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tint" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-head">
+          <p class="kicker">Häufige Fragen</p>
+          <h2>Ehrlich<br />beantwortet.</h2>
+          <p>Was Saloninhaber:innen vor dem Start wissen möchten – ohne Kleingedrucktes.</p>
+          <a class="text-link" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Fragen beim Onboarding klären →</a>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Brauche ich studiolution, um salon·bot zu nutzen?</summary>
+            <p>Ja. salon·bot ist speziell für Salons gebaut, die ihre Termine in studiolution verwalten. Leistungen, Team und freie Zeiten kommen von dort – studiolution bleibt die einzige führende Quelle.</p>
+          </details>
+          <details>
+            <summary>Müssen meine Kund:innen eine App installieren?</summary>
+            <p>Nein. Deine Kund:innen brauchen nur WhatsApp. Es gibt kein Kundenportal, keine Salon-App und keinen Registrierungs-Zwang.</p>
+          </details>
+          <details>
+            <summary>Brauche ich eine neue WhatsApp-Nummer?</summary>
+            <p>Empfohlen ist eine eigene Nummer für salon·bot. Deine bisherige WhatsApp-Business-App kannst du parallel weiter nutzen. Ob eine bestehende Nummer übernommen werden kann, klären wir beim Start.</p>
+          </details>
+          <details>
+            <summary>Wie lange dauert die Einrichtung wirklich?</summary>
+            <p>Die geführte Einrichtung auf unserer Website dauert etwa 10 Minuten. Zusätzlich kann Meta Angaben zu deinem Unternehmen und Nachrichten-Vorlagen prüfen. Den aktuellen Status und den nächsten Schritt siehst du direkt während der Einrichtung.</p>
+          </details>
+          <details>
+            <summary>Gibt es neben den 29 € noch versteckte Kosten?</summary>
+            <p>Nein. Es sind 29&nbsp;€/Monat zzgl. MwSt. pro Salon und keine Provision pro Buchung. Lediglich die Meta-Gebühren für WhatsApp-Nachrichten laufen über deinen eigenen Meta-Account.</p>
+          </details>
+          <details>
+            <summary>Wie schützt salon·bot meine Zugangsdaten?</summary>
+            <p>Zugangsdaten zu studiolution werden verschlüsselt gespeichert und nur für deinen Salon verwendet. Nachrichten laufen ausschließlich über die offizielle WhatsApp Cloud API von Meta – nicht über inoffizielle Web-Automatisierung.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-cta">
+      <div class="container cta-box">
+        <div>
+          <p class="kicker">Bereit für weniger Telefon?</p>
+          <h2>Dein Kalender ist bereit.<br />WhatsApp auch.</h2>
+        </div>
+        <div class="cta-side">
+          <div class="cta-buttons">
+            <a class="btn btn-dark btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Mit WhatsApp verbinden <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Probe-Buchung ansehen</a>
+          </div>
+          <p>29&nbsp;€/Monat zzgl. MwSt. · monatlich kündbar</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true">●</span> salon·bot</a>
+        <p>WhatsApp-Terminbuchung für Salons mit studiolution.<br />Dein Team bleibt im System, deine Kund:innen im Chat.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Produkt</strong>
+        <a href="#ablauf">Ablauf</a>
+        <a href="#funktionen">Funktionen</a>
+        <a href="#preis">Preis</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <strong>Live &amp; Code</strong>
+        <a href="https://ankas-virtual-machine.tail96422a.ts.net/onboarding.html">Onboarding</a>
+        <a href="https://ankas-virtual-machine.tail96422a.ts.net/preview/">Flow-Vorschau</a>
+        <a href="https://github.com/unplugnetizen-a11y/salon-landing">GitHub-Repo</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> salon·bot · Gehostet via GitHub + Tailscale Funnel</span>
+      <span>Kein offizielles Meta-Produkt · WhatsApp ist eine Marke von Meta</span>
+    </div>
+  </footer>
+</body>
+</html>
