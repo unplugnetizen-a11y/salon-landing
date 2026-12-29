@@ -30,6 +30,7 @@ Die Seite wird aus einem Git-Klon dieses Repos gehostet. Nach einem Push auf `ma
 
 ```bash
 git pull --ff-only origin main
+mkdir -p .run
 # Server neu starten (PID steht in .run/server.pid)
 kill "$(cat .run/server.pid)" 2>/dev/null || true
 nohup node server.mjs > .run/server.log 2>&1 &
